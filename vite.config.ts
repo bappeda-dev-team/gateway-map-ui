@@ -35,11 +35,11 @@ export default defineConfig(({ mode }) => {
         server: {
             proxy: {
                 "/api": {
-                    target: "http://localhost:9000",
+                    target: "http://192.168.18.3:9000",
                     changeOrigin: true,
                 },
                 "/auth": {
-                    target: "http://localhost:9000",
+                    target: "http://192.168.18.3:9000",
                     changeOrigin: true,
                 },
             },

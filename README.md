@@ -55,3 +55,25 @@ VITE_APP_BASE_PATH=/another-path/ npm run build
 ```
 
 Copy the contents of `dist/` to the edge-service static resources, while preserving `gateway-map-config.js` as deployment configuration.
+
+## Docker deployment
+
+The Docker image serves the UI at `/gateway-map/` and proxies `/api` plus `/auth` to edge-service. This keeps the browser on one origin, so the `sessionId` cookie works without browser CORS or cross-domain-cookie handling.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Open `http://localhost:8080/gateway-map/`.
+
+Set the actual edge-service address in `.env`:
+
+```dotenv
+GATEWAY_UPSTREAM_URL=http://192.168.18.3:9000
+GATEWAY_MAP_API_URL=/api/gateway-info
+GATEWAY_MAP_LOGIN_URL=/auth/login
+GATEWAY_MAP_LOGOUT_URL=/auth/logout
+```
+
+`GATEWAY_UPSTREAM_URL` is internal to Nginx and never exposed to the browser. The three `GATEWAY_MAP_*_URL` variables deliberately default to relative paths. Do not set them to a different domain unless CORS and cookie policy are deliberately configured for it.
