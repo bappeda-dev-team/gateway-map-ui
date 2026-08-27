@@ -1,0 +1,68 @@
+:root {
+  color: #d8e0eb;
+  background: #0b1017;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; }
+
+.shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+.topbar, .overview, .service__heading, .predicate, .actions { display: flex; align-items: center; }
+.topbar { justify-content: space-between; gap: 20px; border-bottom: 1px solid #263142; padding-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { font-size: 16px; margin: 0; letter-spacing: -.03em; }
+.brand__mark { color: #63e6be; font-weight: 800; font-size: 22px; }
+.actions { gap: 8px; }
+.button { border: 1px solid #3f556c; border-radius: 6px; background: #63e6be; color: #06120f; cursor: pointer; font-size: 12px; font-weight: 800; padding: 8px 11px; }
+.button:hover { background: #8cf0d0; }
+.button--secondary, .button--copy { background: #121b27; color: #cbd5e1; }
+.button--secondary:hover, .button--copy:hover { background: #1d2b3a; }
+.content { padding-top: 24px; }
+.overview { justify-content: space-between; margin-bottom: 20px; }
+.overview h2, .service h2, .state h2 { margin: 0; }
+.overview h2 { font-size: 26px; letter-spacing: -.06em; }
+.eyebrow { color: #8795a8; font-size: 11px; letter-spacing: .12em; margin: 0 0 8px; }
+.status { border: 1px solid #314158; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 6px 10px; }
+.status--up { border-color: #237a5b; color: #63e6be; background: #102d26; }
+.status--down { border-color: #8d3e4e; color: #ff8e9d; background: #32171e; }
+.status--unknown { color: #eac76a; background: #2d2915; }
+.service-grid { display: grid; gap: 14px; }
+.service { background: #101721; border: 1px solid #263142; border-radius: 9px; overflow: hidden; }
+.service__heading { justify-content: space-between; gap: 20px; padding: 18px 20px; border-bottom: 1px solid #263142; }
+.service h2 { font-size: 16px; letter-spacing: -.04em; }
+.service__uri { display: inline-block; color: #9eacc0; font-size: 12px; margin-top: 7px; }
+.route-count { color: #8795a8; font-size: 12px; white-space: nowrap; }
+.routes { display: grid; gap: 1px; background: #263142; }
+.route { background: #0e151e; padding: 15px 20px; }
+.route__id { color: #bdc9d8; font-size: 12px; margin: 0 0 12px; }
+.predicates { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.predicate { justify-content: space-between; gap: 15px; }
+.predicate__info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.badge { color: #89b4fa; background: #162644; border: 1px solid #2c4779; border-radius: 4px; font-size: 10px; font-weight: 800; padding: 3px 5px; }
+.path { color: #d8e0eb; font-size: 12px; overflow-wrap: anywhere; }
+.button--copy { flex: 0 0 auto; padding: 5px 8px; }
+.state { border: 1px dashed #3f556c; border-radius: 8px; color: #9eacc0; margin: 0; padding: 20px; }
+.state--error { border-style: solid; border-color: #8d3e4e; color: #f2bac3; }
+.state--error p { line-height: 1.5; }
+.state__hint { color: #c7a5ac; }
+.login-shell { align-items: center; display: flex; justify-content: center; min-height: 100vh; padding: 24px; }
+.login-panel { background: #101721; border: 1px solid #263142; border-radius: 10px; max-width: 420px; padding: 30px; width: 100%; }
+.login-title { font-size: 25px; letter-spacing: -.06em; margin: 4px 0 10px; }
+.login-description { color: #9eacc0; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; line-height: 1.55; margin: 0 0 26px; }
+.login-form { display: grid; gap: 8px; }
+.login-label { color: #bdc9d8; font-size: 12px; font-weight: 700; margin-top: 8px; }
+.login-input { background: #0b1017; border: 1px solid #3f556c; border-radius: 6px; color: #e7edf5; font: inherit; outline: none; padding: 10px 11px; }
+.login-input:focus { border-color: #63e6be; box-shadow: 0 0 0 3px #63e6be1f; }
+.login-message { color: #ff9cab; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; line-height: 1.4; margin: 7px 0 0; min-height: 18px; }
+.login-submit { margin-top: 4px; width: 100%; }
+.login-submit:disabled { cursor: wait; opacity: .65; }
+
+@media (max-width: 580px) {
+  .shell { width: min(100% - 24px, 1240px); padding-top: 18px; }
+  .topbar, .service__heading { align-items: flex-start; flex-direction: column; }
+  .topbar { gap: 15px; }
+  .predicate { align-items: flex-start; }
+}
