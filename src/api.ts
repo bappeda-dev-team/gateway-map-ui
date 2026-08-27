@@ -35,9 +35,7 @@ export async function login(
 ): Promise<void> {
   const response = await fetch(config.loginUrl, {
     method: "POST",
-    credentials: "include",
     headers: {
-      Accept: "application/json, text/plain, */*",
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ username, password }),
